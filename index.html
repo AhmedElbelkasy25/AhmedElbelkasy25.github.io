@@ -1,799 +1,600 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ahmed Elbelkasy — Full-Stack .NET Developer</title>
-    <meta
-      name="description"
-      content="Ahmed Elbelkasy, .NET developer: ASP.NET Core, Entity Framework Core, SQL Server, SignalR and Clean Architecture."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #0e1116;
-        --panel: #151a22;
-        --line: #242b37;
-        --text: #e6e8ee;
-        --muted: #98a0b3;
-        --accent: #8b9bff;
-        --ok: #4ade80;
-        --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-        --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-        color-scheme: dark;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 70px;
-      }
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font: 16px/1.65 var(--sans);
-        -webkit-font-smoothing: antialiased;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      a:focus-visible,
-      button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-      }
-      .wrap {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-      nav {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        background: rgba(14, 17, 22, 0.88);
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid var(--line);
-      }
-      nav .wrap {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 58px;
-        gap: 16px;
-      }
-      .logo {
-        font: 500 15px var(--mono);
-      }
-      .logo b {
-        color: var(--accent);
-        font-weight: 500;
-      }
-      nav ul {
-        display: flex;
-        gap: 22px;
-        list-style: none;
-        padding: 0;
-        font-size: 14px;
-        color: var(--muted);
-        overflow-x: auto;
-      }
-      nav ul a:hover {
-        color: var(--text);
-      }
-      .btn {
-        display: inline-block;
-        padding: 9px 16px;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        font-size: 14px;
-        font-weight: 500;
-        transition:
-          border-color 0.2s,
-          background 0.2s;
-      }
-      .btn:hover {
-        border-color: var(--accent);
-      }
-      .btn.primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #0e1116;
-      }
-      .btn.primary:hover {
-        background: #a3b0ff;
-      }
-      .mono {
-        font-family: var(--mono);
-      }
-      .hero {
-        padding: 72px 0 64px;
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 48px;
-        align-items: center;
-      }
-      .prompt {
-        font: 14px var(--mono);
-        color: var(--accent);
-        margin-bottom: 12px;
-      }
-      h1 {
-        font-size: clamp(38px, 6vw, 60px);
-        line-height: 1.08;
-        letter-spacing: -0.02em;
-        font-weight: 700;
-      }
-      .role {
-        font: 15px var(--mono);
-        color: var(--muted);
-        margin: 14px 0 20px;
-      }
-      .lead {
-        color: var(--muted);
-        max-width: 56ch;
-      }
-      .cta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: 28px 0 22px;
-      }
-      .meta {
-        font: 13px var(--mono);
-        color: var(--muted);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 20px;
-      }
-      .widget {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        overflow: hidden;
-      }
-      .whead {
-        display: flex;
-        justify-content: space-between;
-        padding: 10px 16px;
-        border-bottom: 1px solid var(--line);
-        font: 13px var(--mono);
-        color: var(--muted);
-      }
-      .whead i {
-        color: var(--ok);
-        font-style: normal;
-      }
-      .widget svg {
-        display: block;
-        width: 100%;
-        height: auto;
-        padding: 12px;
-      }
-      .ring {
-        fill: var(--c);
-        fill-opacity: 0.07;
-        stroke: var(--c);
-        stroke-width: 1.5;
-        transition: fill-opacity 0.2s;
-      }
-      .ring.on {
-        fill-opacity: 0.28;
-      }
-      svg text {
-        font: 500 11px var(--mono);
-        fill: var(--text);
-      }
-      svg .dim {
-        fill: var(--muted);
-        font-size: 9.5px;
-      }
-      .legend {
-        list-style: none;
-        padding: 0 16px 14px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 14px;
-        font: 12px var(--mono);
-        color: var(--muted);
-      }
-      .legend li {
-        cursor: default;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      .legend li::before {
-        content: "";
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--c);
-      }
-      .legend li:hover {
-        color: var(--text);
-      }
-      section {
-        padding: 72px 0;
-        border-top: 1px solid var(--line);
-      }
-      .tag {
-        font: 13px var(--mono);
-        color: var(--accent);
-        margin-bottom: 8px;
-      }
-      h2 {
-        font-size: clamp(28px, 4vw, 38px);
-        letter-spacing: -0.015em;
-        line-height: 1.15;
-      }
-      .sub {
-        color: var(--muted);
-        margin: 10px 0 36px;
-        max-width: 60ch;
-      }
-      .job {
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        gap: 32px;
-        padding: 26px 0;
-        border-top: 1px solid var(--line);
-      }
-      .job:first-of-type {
-        border-top: 0;
-      }
-      .job .when {
-        font: 13px var(--mono);
-        color: var(--muted);
-      }
-      .job h3 {
-        font-size: 19px;
-      }
-      .job .org {
-        color: var(--accent);
-        font-size: 15px;
-        margin-bottom: 8px;
-      }
-      ul.pts {
-        padding-left: 18px;
-        color: var(--muted);
-      }
-      ul.pts li {
-        margin: 5px 0;
-      }
-      .proj {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 28px;
-        margin-bottom: 22px;
-      }
-      .proj .top {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        font: 13px var(--mono);
-        color: var(--muted);
-        margin-bottom: 6px;
-      }
-      .proj h3 {
-        font-size: 23px;
-        margin-bottom: 8px;
-      }
-      .proj > p {
-        color: var(--muted);
-        max-width: 68ch;
-      }
-      .flow {
-        font: 13px var(--mono);
-        color: var(--accent);
-        margin: 18px 0;
-        padding: 10px 14px;
-        background: rgba(139, 155, 255, 0.07);
-        border-radius: 6px;
-        overflow-x: auto;
-        white-space: nowrap;
-      }
-      .flow span {
-        color: var(--muted);
-      }
-      .cols {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 14px 28px;
-        margin: 20px 0;
-      }
-      .cols h4 {
-        font-size: 15px;
-        margin-bottom: 2px;
-      }
-      .cols p {
-        font-size: 14.5px;
-        color: var(--muted);
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 6px;
-      }
-      .chips span {
-        font: 12.5px var(--mono);
-        padding: 4px 10px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        color: var(--muted);
-      }
-      .skills {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 18px;
-      }
-      .skill {
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 20px;
-      }
-      .skill .path {
-        font: 13px var(--mono);
-        color: var(--accent);
-      }
-      .skill h3 {
-        font-size: 17px;
-        margin: 2px 0 4px;
-      }
-      .contact {
-        text-align: left;
-      }
-      .contact .cta {
-        margin-bottom: 0;
-      }
-      footer {
-        border-top: 1px solid var(--line);
-        padding: 26px 0;
-        font: 13px var(--mono);
-        color: var(--muted);
-      }
-      footer .wrap {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-      footer a:hover {
-        color: var(--text);
-      }
-      @media (max-width: 860px) {
-        .hero {
-          grid-template-columns: 1fr;
-          padding-top: 48px;
-        }
-        .job {
-          grid-template-columns: 1fr;
-          gap: 6px;
-        }
-        .logo {
-          display: none;
-        }
-        nav .btn {
-          display: none;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          transition: none !important;
-          scroll-behavior: auto !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <nav>
-      <div class="wrap">
-        <a class="logo" href="#top">ahmed<b>.</b>elbelkasy</a>
-        <ul>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <a class="btn" href="AhmedElbelkasyCV.pdf" download>Download CV</a>
-      </div>
-    </nav>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Elbelkasy · Full-Stack .NET Developer</title>
+<meta name="description" content="Ahmed Elbelkasy, full-stack .NET developer in Giza, Egypt. I build and ship web applications and REST APIs with C#, ASP.NET Core, Entity Framework Core and SQL Server, and I have mentored 700+ .NET students at EraaSoft.">
+<meta property="og:title" content="Ahmed Elbelkasy · Full-Stack .NET Developer">
+<meta property="og:description" content="ASP.NET Core backends, Angular frontends, and REST APIs built to last. Two production projects, 700+ students mentored.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmedelbelkasy25.github.io/">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --surface:#121213; --surface-2:#18181a; --line:#242426; --line-2:#323235;
+  --fg:#ecebe8; --muted:#94918c; --acc:#ff5b3a; --acc-soft:rgba(255,91,58,.12); --acc-line:rgba(255,91,58,.45);
+  --f-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"Geist Mono",ui-monospace,Menlo,monospace; --f-dot:"Doto","Geist Mono",monospace;
+  --ease:cubic-bezier(.22,.61,.36,1); --wrap:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.dot{font-family:var(--f-dot);font-weight:900;color:var(--acc);letter-spacing:0;margin-left:.12em}
+.label{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.label.dim{color:var(--muted)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ticks{position:relative}
+.ticks::before,.ticks::after{content:"";position:absolute;width:7px;height:7px;border:1px solid var(--line-2);background:var(--bg);pointer-events:none}
+.ticks::before{left:-4px;top:-4px}
+.ticks::after{right:-4px;bottom:-4px}
 
-    <main id="top" class="wrap">
-      <header class="hero">
-        <div>
-          <p class="prompt">$ whoami</p>
-          <h1>Ahmed Elbelkasy</h1>
-          <p class="role">
-            Full-Stack .NET Developer · ASP.NET Core · Clean Architecture
-          </p>
-          <p class="lead">
-            I build and deploy web applications and REST APIs with C#, ASP.NET
-            Core, Entity Framework Core and SQL Server, with authentication,
-            real-time features, caching and third-party integrations. My Angular
-            and Bootstrap background helps me design APIs the frontend can
-            actually use.
-          </p>
-          <div class="cta">
-            <a class="btn primary" href="#projects">View projects</a>
-            <a
-              class="btn"
-              href="https://www.linkedin.com/in/ahmedelbelkasy25"
-              target="_blank"
-              rel="noopener"
-              >LinkedIn</a
-            >
-            <a
-              class="btn"
-              href="https://github.com/AhmedElbelkasy25"
-              target="_blank"
-              rel="noopener"
-              >GitHub</a
-            >
-          </div>
-          <p class="meta">
-            <span>.NET Developer</span><span>Giza, Egypt</span
-            ><a href="mailto:AhmedElbelkasy25@gmail.com"
-              >AhmedElbelkasy25@gmail.com</a
-            >
-          </p>
-        </div>
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px;background:rgba(18,18,19,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:12px;max-width:calc(100% - 24px)}
+.nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 10px 4px 4px;font:500 14px var(--f-mono)}
+.nav .logo b{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--acc);color:#140806;font:700 12px var(--f-body);letter-spacing:-.02em}
+.nav .links{display:flex}
+.nav .links a{font:400 13px var(--f-mono);color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;transition:color .2s,background .2s}
+.nav .links a:hover{color:var(--fg);background:var(--surface-2)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 6px;border:1px solid var(--acc);border-radius:8px;background:transparent;color:var(--fg);font:500 13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.btn i{width:32px;height:32px;border-radius:6px;background:var(--acc);display:grid;place-items:center;color:#140806;font-style:normal;font-size:14px;transition:transform .25s var(--ease)}
+.btn:hover{background:var(--acc-soft)}
+.btn:hover i{transform:rotate(45deg)}
+.btn.sm{min-height:40px;font-size:12px}
+.btn.sm i{width:28px;height:28px}
+.link-u{font:500 13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 2px;border-bottom:1px solid var(--line-2);transition:border-color .25s}
+.link-u:hover{border-color:var(--acc)}
+@media (max-width:860px){.nav .links{display:none}}
 
-        <aside class="widget" aria-label="Clean Architecture diagram">
-          <div class="whead">
-            <span>clean.architecture</span><i>● layers</i>
-          </div>
-          <svg viewBox="0 0 360 360" role="img" aria-labelledby="dt">
-            <title id="dt">
-              Clean Architecture: Domain at the center, then Application,
-              Infrastructure, and Presentation. Dependencies point inward.
-            </title>
-            <circle
-              class="ring"
-              data-l="p"
-              style="--c: #f59e0b"
-              cx="180"
-              cy="180"
-              r="170"
-            />
-            <circle
-              class="ring"
-              data-l="i"
-              style="--c: #38bdf8"
-              cx="180"
-              cy="180"
-              r="126"
-            />
-            <circle
-              class="ring"
-              data-l="a"
-              style="--c: #8b9bff"
-              cx="180"
-              cy="180"
-              r="82"
-            />
-            <circle
-              class="ring"
-              data-l="d"
-              style="--c: #4ade80"
-              cx="180"
-              cy="180"
-              r="40"
-            />
-            <text x="180" y="34" text-anchor="middle">Presentation</text>
-            <text class="dim" x="180" y="48" text-anchor="middle"></text>
-            <text x="180" y="78" text-anchor="middle">Infrastructure</text>
-            <text class="dim" x="180" y="92" text-anchor="middle"></text>
-            <text x="180" y="122" text-anchor="middle">Application</text>
-            <text class="dim" x="180" y="136" text-anchor="middle"></text>
-            <text x="180" y="184" text-anchor="middle">Domain</text>
-            <text class="dim" x="180" y="198" text-anchor="middle"></text>
-            <g
-              stroke="#98a0b3"
-              stroke-width="1.2"
-              fill="none"
-              stroke-linecap="round"
-            >
-              <path d="M300 300 L238 238" />
-              <path d="M238 238 l9 -1 M238 238 l1 9" />
-            </g>
-            <text class="dim" x="300" y="318" text-anchor="middle">
-              dependencies
-            </text>
-            <text class="dim" x="300" y="330" text-anchor="middle">
-              point inward
-            </text>
-          </svg>
-          <ul class="legend">
-            <li style="--c: #f59e0b" data-l="p">Presentation</li>
-            <li style="--c: #38bdf8" data-l="i">Infrastructure</li>
-            <li style="--c: #8b9bff" data-l="a">Application</li>
-            <li style="--c: #4ade80" data-l="d">Domain</li>
-          </ul>
-        </aside>
-      </header>
+/* hero */
+.hero{min-height:100svh;padding:88px 0 28px;display:flex}
+.hero .frame{flex:1;position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:clamp(28px,5vw,64px);
+  background:
+    radial-gradient(ellipse 70% 38% at 50% 108%,rgba(255,91,58,.42),transparent 70%),
+    radial-gradient(ellipse 30% 40% at 0% 100%,rgba(255,91,58,.18),transparent 70%),
+    radial-gradient(ellipse 30% 40% at 100% 100%,rgba(255,91,58,.18),transparent 70%)}
+.hero .frame::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%);opacity:.55}
+.hero .copy{position:relative;z-index:6;min-width:0}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.status i{width:8px;height:8px;border-radius:2px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.hero h1{margin:0;font:500 clamp(44px,7vw,96px)/.98 var(--f-body);letter-spacing:-.05em}
+.hero h1 span{display:block}
+.hero h1 .role{margin-top:clamp(14px,1.6vw,22px);font-size:clamp(20px,2.2vw,34px);line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+@media (max-width:1100px){.hero h1 .role{white-space:normal}}
+.hero .lede{margin:28px 0 32px;max-width:30em;color:var(--muted);font-size:clamp(16px,1.4vw,18px)}
+.hero .lede b{color:var(--fg);font-weight:500}
+.hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.hero .terminal{position:relative;z-index:5;border:1px solid var(--line-2);border-radius:10px;background:rgba(12,12,13,.82);backdrop-filter:blur(4px);overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.hero .terminal .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.hero .terminal .bar i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+.hero .terminal .bar i:first-child{background:var(--acc)}
+.hero .terminal .bar span{margin-left:auto;font:400 11px var(--f-mono);color:var(--muted);letter-spacing:.06em}
+.hero .terminal pre{margin:0;padding:20px;font:400 13px/1.9 var(--f-mono);color:var(--muted);overflow-x:auto}
+.hero .terminal pre b{color:var(--fg);font-weight:400}
+.hero .terminal pre .p{color:var(--acc)}
+.hero .terminal pre .k{color:#ffb39f}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.facts div{flex:1 1 120px;padding:16px 0;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:900 30px var(--f-dot);color:var(--acc);line-height:1}
+.facts span{font:400 11px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:400 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);z-index:6}
+@media (max-width:900px){
+  .hero .frame{grid-template-columns:1fr;gap:36px;align-items:start}
+  .hero .terminal{order:2}
+  .facts{width:auto}
+  .facts div{padding:12px 16px}
+  .scroll-cue{display:none}
+}
 
-      <section id="experience">
-        <p class="tag">// experience</p>
-        <h2>Where I've worked</h2>
-        <p class="sub">
-          Training, mentoring and team projects with ASP.NET Core and Agile
-          practices.
-        </p>
-        <div class="job">
-          <div class="when">01/2025<br />Cairo, Egypt</div>
-          <div>
-            <h3>DotNet Mentor</h3>
-            <p class="org">EraaSoft Company</p>
-            <ul class="pts">
-              <li>
-                Mentored junior trainees on best practices in ASP.NET Core, C#
-                and SOLID principles.
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="job">
-          <div class="when">08/2024 – 01/2025<br />Cairo, Egypt</div>
-          <div>
-            <h3>EraaSoft Trainee</h3>
-            <p class="org">.NET Backend Development Diploma</p>
-            <ul class="pts">
-              <li>Hands-on training in ASP.NET Core, MVC and Web APIs.</li>
-              <li>Worked in a team following Agile practices.</li>
-              <li>
-                Built full-stack applications with Entity Framework and SQL
-                Server, integrating Stripe, SignalR, localization and an email
-                sender.
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="job">
-          <div class="when">2018 – 2022<br />6th of October, Egypt</div>
-          <div>
-            <h3>B.Sc. Computer Science</h3>
-            <p class="org">Culture and Science City · Grade: Very Good</p>
-          </div>
-        </div>
-      </section>
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;background:var(--surface);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+.track span{font:400 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:16px 26px;white-space:nowrap}
+.track span::after{content:"+";margin-left:52px;color:var(--acc)}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
-      <section id="projects">
-        <p class="tag">// projects</p>
-        <h2>Selected work</h2>
-        <p class="sub">
-          Two production projects: what each one does and how it is built.
-        </p>
+/* sections */
+section{padding-block:clamp(72px,10vw,120px)}
+.sec-head{display:grid;gap:14px;margin-bottom:44px}
+.sec-head.center{text-align:center;justify-items:center}
+.sec-head h2{margin:0;font:500 clamp(34px,4.6vw,60px)/1.05 var(--f-body);letter-spacing:-.035em;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted);max-width:36em}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
 
-        <article class="proj">
-          <div class="top">
-            <span>bietak · real estate</span><span>04/2026 – Present</span>
-          </div>
-          <h3>Bietak — Real Estate &amp; Student Housing API</h3>
-          <p>
-            A RESTful API for a real estate and student housing platform, built
-            and deployed with ASP.NET Core, C#, Entity Framework Core and SQL
-            Server.
-          </p>
-          <div class="flow">
-            client <span>→</span> rate_limiter <span>→</span> auth(JWT)
-            <span>→</span> controller <span>→</span> cache
-            <span>→</span> spatial_search <span>→</span> sql_server
-          </div>
-          <div class="cols">
-            <div>
-              <h4>Location search engine</h4>
-              <p>
-                Location-based and polygon-based area queries using
-                NetTopologySuite and SQL Server spatial types.
-              </p>
-            </div>
-            <div>
-              <h4>Authentication</h4>
-              <p>JWT and external providers, with SMS OTP for secure login.</p>
-            </div>
-            <div>
-              <h4>Performance &amp; protection</h4>
-              <p>
-                Response caching and rate limiting keep the API fast and
-                protected from excessive traffic.
-              </p>
-            </div>
-            <div>
-              <h4>Image validation</h4>
-              <p>
-                A validation pipeline checks uploaded images before they are
-                accepted.
-              </p>
-            </div>
-          </div>
-          <div class="chips">
-            <span>ASP.NET Core</span><span>C#</span><span>EF Core</span
-            ><span>SQL Server</span><span>NetTopologySuite</span
-            ><span>JWT</span>
-          </div>
-        </article>
+/* about */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start}
+.profile{margin:0;border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--surface)}
+.profile .ph{position:relative;overflow:hidden;border-radius:2px;aspect-ratio:4/5;display:grid;place-items:center;
+  background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(255,91,58,.22),transparent 70%),var(--bg);border:1px solid var(--line)}
+.profile .ph::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;opacity:.5;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,transparent 80%)}
+.profile .mono{position:relative;text-align:center;padding:24px}
+.profile .mono b{display:block;font:900 clamp(64px,9vw,104px)/1 var(--f-dot);color:var(--acc);letter-spacing:-.02em}
+.profile .mono span{display:block;margin-top:10px;font:400 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.profile figcaption{display:flex;justify-content:space-between;gap:10px;padding:12px 4px 2px;font:400 12px var(--f-mono);color:var(--muted)}
+.about-copy p{margin:0 0 18px;color:var(--muted);font-size:17px}
+.about-copy p b{color:var(--fg);font-weight:500}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:4px;margin-top:32px}
+.pillar{padding:20px;display:grid;gap:8px}
+.pillar + .pillar{border-left:1px solid var(--line)}
+.pillar small{font:500 12px var(--f-mono);color:var(--acc)}
+.pillar b{font-weight:500;font-size:18px}
+.pillar span{color:var(--muted);font-size:14px;line-height:1.5}
+@media (max-width:860px){.about{grid-template-columns:1fr}.profile{max-width:380px}.pillars{grid-template-columns:1fr}.pillar + .pillar{border-left:0;border-top:1px solid var(--line)}}
 
-        <article class="proj">
-          <div class="top">
-            <span>elclass · lms</span><span>01/2026 – 04/2026</span>
-          </div>
-          <h3>ElClass — Learning Management System</h3>
-          <p>
-            A production LMS built with ASP.NET Core MVC, Entity Framework Core
-            and SQL Server for managing courses, instructors, students and
-            learning content.
-          </p>
-          <div class="flow">
-            student <span>→</span> mvc_app <span>→</span> signalr_hub
-            <span>→</span> notifications | chat <span>→</span> zoom_sdk
-            <span>→</span> live_session
-          </div>
-          <div class="cols">
-            <div>
-              <h4>Admin dashboard</h4>
-              <p>
-                Central control of instructor workflows, student progress
-                tracking and the course lifecycle.
-              </p>
-            </div>
-            <div>
-              <h4>Real-time notifications</h4>
-              <p>
-                Instant updates on course progress, plus in-platform chat and
-                alerts between tutors and learners.
-              </p>
-            </div>
-            <div>
-              <h4>Virtual classrooms</h4>
-              <p>
-                Zoom SDK integration with a scheduling system for lectures and
-                live sessions.
-              </p>
-            </div>
-            <div>
-              <h4>Localization</h4>
-              <p>
-                Arabic and English support, with location-based dynamic content.
-              </p>
-            </div>
-          </div>
-          <div class="chips">
-            <span>ASP.NET Core MVC</span><span>EF Core</span
-            ><span>SQL Server</span><span>SignalR</span><span>Zoom SDK</span
-            ><span>Localization</span>
-          </div>
-        </article>
-      </section>
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc{position:relative;padding:32px 28px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:10px;align-content:start;min-height:250px;overflow:hidden;isolation:isolate}
+.svc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(255,91,58,.55));opacity:0;transition:opacity .45s var(--ease)}
+.svc:hover::before{opacity:1}
+.svc .num{font:400 12px var(--f-mono);color:var(--muted)}
+.svc svg{width:56px;height:56px;color:var(--fg);margin:18px 0 16px;transition:color .35s}
+.svc:hover svg{color:var(--acc)}
+.svc h3{margin:0;font:500 20px var(--f-body);letter-spacing:-.01em}
+.svc p{margin:0;color:var(--muted);font-size:15px;transition:color .35s}
+.svc:hover p{color:var(--fg)}
+@media (max-width:900px){.services{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.services{grid-template-columns:1fr}.svc{min-height:0}}
 
-      <section id="skills">
-        <p class="tag">// skills</p>
-        <h2>Toolkit</h2>
-        <p class="sub">
-          What I use to take a backend feature from idea to a deployed API.
-        </p>
-        <div class="skills">
-          <div class="skill">
-            <div class="path">backend/</div>
-            <h3>Backend Development</h3>
-            <div class="chips">
-              <span>ASP.NET Core</span><span>MVC</span><span>Web API</span
-              ><span>EF Core</span><span>LINQ</span><span>SignalR</span
-              ><span>MediatR</span>
-            </div>
-          </div>
-          <div class="skill">
-            <div class="path">auth/</div>
-            <h3>Authentication &amp; Integrations</h3>
-            <div class="chips">
-              <span>JWT</span><span>External Auth</span><span>SMS OTP</span
-              ><span>Stripe</span><span>Zoom SDK</span>
-            </div>
-          </div>
-          <div class="skill">
-            <div class="path">architecture/</div>
-            <h3>Architecture &amp; Design</h3>
-            <div class="chips">
-              <span>Clean Architecture</span><span>SOLID</span
-              ><span>Repository Pattern</span><span>Design Patterns</span
-              ><span>CQRS</span>
-            </div>
-          </div>
-          <div class="skill">
-            <div class="path">database/</div>
-            <h3>Database</h3>
-            <div class="chips">
-              <span>SQL Server</span><span>Entity Framework Core</span>
-            </div>
-          </div>
-          <div class="skill">
-            <div class="path">frontend/</div>
-            <h3>Frontend Development</h3>
-            <div class="chips">
-              <span>HTML5</span><span>CSS3</span><span>Bootstrap</span
-              ><span>Tailwind</span><span>SASS</span><span>Angular</span>
-            </div>
-          </div>
-          <div class="skill">
-            <div class="path">tools/</div>
-            <h3>Tools</h3>
-            <div class="chips">
-              <span>Git</span><span>Visual Studio</span><span>VS Code</span
-              ><span>Swagger</span><span>Postman</span><span>Scalar</span>
-            </div>
-          </div>
-        </div>
-      </section>
+/* experience */
+.jobs{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:32px 0;border-bottom:1px solid var(--line)}
+.job .when{font:400 13px var(--f-mono);color:var(--muted);display:grid;gap:8px;align-content:start}
+.job .when em{font-style:normal;color:var(--acc);display:inline-flex;align-items:center;gap:8px}
+.job .when em::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--acc)}
+.job h3{margin:0;font:500 24px var(--f-body);letter-spacing:-.02em}
+.job .org{margin:4px 0 16px;color:var(--muted);font:400 14px var(--f-mono)}
+.job ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.job li{position:relative;padding-left:22px;color:var(--muted)}
+.job li::before{content:"+";position:absolute;left:0;color:var(--acc);font-family:var(--f-mono)}
+@media (max-width:760px){.job{grid-template-columns:1fr;gap:12px}}
 
-      <section id="contact" class="contact">
-        <p class="tag">// contact</p>
-        <h2>Have a backend to build?</h2>
-        <p class="sub">
-          I'm open to .NET developer roles and collaborations on APIs and web
-          platforms.
-        </p>
+/* projects */
+.cases{display:grid;gap:28px}
+.case{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.case.flip .stage{order:2;border-right:0;border-left:1px solid var(--line)}
+.stage{position:relative;min-height:480px;overflow:hidden;border-right:1px solid var(--line);display:grid;place-items:center;padding:clamp(20px,3vw,36px);
+  background:radial-gradient(ellipse 65% 55% at 50% 62%,rgba(255,91,58,.16),transparent 72%),radial-gradient(ellipse 80% 40% at 50% 110%,rgba(255,91,58,.18),transparent 70%),var(--bg)}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.6;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 50%,#000 20%,transparent 75%)}
+.stage::after{content:"";position:absolute;inset:14px;border:1px solid var(--line-2);pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000,#000) top left/14px 14px no-repeat,linear-gradient(#000,#000) top right/14px 14px no-repeat,linear-gradient(#000,#000) bottom left/14px 14px no-repeat,linear-gradient(#000,#000) bottom right/14px 14px no-repeat;
+  mask:linear-gradient(#000,#000) top left/14px 14px no-repeat,linear-gradient(#000,#000) top right/14px 14px no-repeat,linear-gradient(#000,#000) bottom left/14px 14px no-repeat,linear-gradient(#000,#000) bottom right/14px 14px no-repeat}
+.code{position:relative;z-index:2;margin:0;width:100%;max-width:520px;font:400 13px/1.85 var(--f-mono);background:rgba(10,10,11,.9);border:1px solid var(--line-2);border-radius:6px;padding:20px;overflow-x:auto;color:var(--fg);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.code .c{color:#6f6c68}.code .k{color:var(--acc)}.code .t{color:#ffb39f}
+.case-body{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.case-body .label{display:block;margin-bottom:12px}
+.case-body h3{margin:0 0 10px;font:500 clamp(28px,3.4vw,40px)/1.1 var(--f-body);letter-spacing:-.03em}
+.case-body .sub{margin:0 0 20px;color:var(--muted);font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.badge{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line-2);border-radius:4px;color:var(--muted)}
+.badge.acc{border-color:var(--acc-line);color:var(--acc)}
+.feats{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.feats li{position:relative;padding-left:22px;color:var(--muted);font-size:15px}
+.feats li::before{content:"+";position:absolute;left:0;color:var(--acc);font-family:var(--f-mono)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.stack span{font:400 12px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:4px 9px}
+.case-body .visit{margin-top:22px}
+@media (max-width:560px){.code{font-size:11px;line-height:1.75;padding:16px}}
+@media (max-width:860px){
+  .case{grid-template-columns:1fr}
+  .case.flip .stage{order:0;border-left:0}
+  .stage{min-height:0;border-right:0;border-bottom:1px solid var(--line)}
+}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.skill{grid-column:span 2;border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:22px;transition:border-color .3s}
+.skill:nth-child(n+4){grid-column:span 3}
+.skill:nth-child(6){grid-column:span 6}
+.skill:hover{border-color:var(--acc-line)}
+.skill-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.skill-head h3{margin:0;font:500 17px var(--f-body)}
+.skill-head span{font:900 20px var(--f-dot);color:var(--acc)}
+.chips{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font:400 13px var(--f-mono);padding:7px 12px;border:1px solid var(--line-2);border-radius:4px;background:var(--bg);transition:border-color .25s,color .25s}
+.chips li:hover{border-color:var(--acc);color:var(--acc)}
+@media (max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}.skill,.skill:nth-child(n+4){grid-column:auto}.skill:last-child{grid-column:1 / -1}}
+@media (max-width:560px){.skills{grid-template-columns:1fr}.skill:last-child{grid-column:auto}}
+
+/* contact */
+.contact{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;padding:clamp(40px,7vw,96px) clamp(24px,5vw,64px);text-align:center;
+  background:radial-gradient(ellipse 60% 70% at 100% 100%,rgba(255,91,58,.5),transparent 70%),radial-gradient(ellipse 50% 60% at 0% 100%,rgba(140,140,140,.22),transparent 70%),var(--surface)}
+.contact::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.45;pointer-events:none}
+.contact > *{position:relative}
+.contact h2{margin:14px 0 18px;font:500 clamp(36px,6vw,76px)/1.02 var(--f-body);letter-spacing:-.04em}
+.contact p{margin:0 auto 30px;color:var(--muted);max-width:30em}
+.mailbox{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-bottom:40px}
+.mail{font:400 clamp(15px,2vw,20px) var(--f-mono);word-break:break-all}
+.copy-btn{min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--fg);font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:border-color .25s}
+.copy-btn:hover{border-color:var(--acc)}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.socials a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:8px;background:rgba(10,10,11,.6);text-decoration:none;font:400 13px var(--f-mono);transition:border-color .25s,color .25s}
+.socials a:hover{border-color:var(--acc);color:var(--acc)}
+
+/* footer */
+footer{padding:48px 0 28px;overflow:hidden}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px;font:400 12px var(--f-mono);color:var(--muted)}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--acc)}
+.foot .big{font:900 clamp(40px,9vw,120px)/1 var(--f-dot);color:transparent;-webkit-text-stroke:1px var(--line-2);letter-spacing:-.02em;width:100%;white-space:nowrap;overflow:hidden}
+
+/* cursor light */
+.wrap,main,footer,.marquee{position:relative;z-index:1}
+.cursor-fx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.cursor-fx.on{opacity:1}
+.cfx-glow{position:absolute;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,91,58,.20) 0%,rgba(255,91,58,.08) 35%,transparent 68%);transform:translate3d(var(--x,-999px),var(--y,-999px),0);will-change:transform}
+.cfx-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,91,58,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(255,91,58,.38) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(200px circle at var(--x,-999px) var(--y,-999px),#000,transparent 80%);mask-image:radial-gradient(200px circle at var(--x,-999px) var(--y,-999px),#000,transparent 80%)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:30;padding:10px 16px;border-radius:8px;background:var(--fg);color:var(--bg);font:500 13px var(--f-mono);transition:opacity .3s,transform .3s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="cursor-fx" id="cfx" aria-hidden="true"><div class="cfx-grid"></div><div class="cfx-glow"></div></div>
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top"><b>AE</b> ahmed.elbelkasy</a>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+  </div>
+  <a class="btn sm" href="#contact"><i>↗</i>Let's talk</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap" style="display:flex;flex:1">
+    <div class="frame">
+      <div class="copy">
+        <div class="status"><i></i>Open to backend roles · Giza, EG</div>
+        <h1>
+          <span>Ahmed</span>
+          <span>Elbelkasy</span>
+          <span class="role">Full-Stack .NET Developer</span>
+        </h1>
+        <p class="lede">I build and ship web applications and REST APIs with <b>C#, ASP.NET Core, Entity Framework Core and SQL Server</b> — clean layers, real authentication, and integrations that hold up in production.</p>
         <div class="cta">
-          <a class="btn primary" href="mailto:AhmedElbelkasy25@gmail.com"
-            >Email me</a
-          >
-          <a
-            class="btn"
-            href="https://www.linkedin.com/in/ahmedelbelkasy25"
-            target="_blank"
-            rel="noopener"
-            >LinkedIn</a
-          >
-          <a
-            class="btn"
-            href="https://github.com/AhmedElbelkasy25"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
-          <a class="btn" href="AhmedElbelkasyCV.pdf" download>Download CV</a>
+          <a class="btn" href="#contact"><i>↗</i>Get in touch</a>
+          <a class="link-u" href="#projects">See my work</a>
         </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <span>© <span id="y">2026</span> Ahmed Elbelkasy</span>
-        <span
-          ><a href="https://github.com/AhmedElbelkasy25">github</a> ·
-          <a href="https://www.linkedin.com/in/ahmedelbelkasy25"
-            >linkedin</a
-          ></span
-        >
+        <div class="facts">
+          <div><b>700+</b><span>.NET students mentored</span></div>
+          <div><b>2</b><span>production projects</span></div>
+          <div><b>1</b><span>LMS live in production</span></div>
+        </div>
       </div>
-    </footer>
 
-    <script>
-      document.getElementById("y").textContent = new Date().getFullYear();
-      const rings = document.querySelectorAll(".ring");
-      document.querySelectorAll(".legend li").forEach((li) => {
-        const on = () =>
-          rings.forEach((r) =>
-            r.classList.toggle("on", r.dataset.l === li.dataset.l),
-          );
-        const off = () => rings.forEach((r) => r.classList.remove("on"));
-        li.addEventListener("mouseenter", on);
-        li.addEventListener("mouseleave", off);
-      });
-    </script>
-  </body>
+      <div class="terminal" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>ahmed@elbelkasy:~</span></div>
+        <pre><span class="p">$</span> whoami
+<b>ahmed_elbelkasy</b>
+
+<span class="p">$</span> cat stack.txt
+C# · ASP.NET Core · Web API
+Entity Framework Core · SQL Server
+<span class="k">Clean Architecture</span> · CQRS · SOLID
+
+<span class="p">$</span> cat shipped.txt
+bietak        <span class="k">real-estate API</span>
+el-class.com  <span class="k">LMS, live</span>
+
+<span class="p">$</span> status
+<b>open to work · giza, eg</b>
+<span class="p">▌</span></pre>
+      </div>
+      <div class="scroll-cue">Scroll ↓</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>C#</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework Core</span><span>SQL Server</span><span>LINQ</span><span>SignalR</span><span>MediatR</span><span>Clean Architecture</span><span>CQRS</span><span>JWT</span><span>Angular</span><span>SQL Server Spatial</span><span>Git</span>
+    <span>C#</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework Core</span><span>SQL Server</span><span>LINQ</span><span>SignalR</span><span>MediatR</span><span>Clean Architecture</span><span>CQRS</span><span>JWT</span><span>Angular</span><span>SQL Server Spatial</span><span>Git</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head reveal">
+      <span class="label">[01] About</span>
+      <h2>A bit about <span class="dot">me</span></h2>
+      <p>Full-stack .NET developer, mentor, and someone who likes the part where it actually runs in production.</p>
+    </div>
+    <div class="about">
+      <figure class="profile ticks reveal">
+        <div class="ph"><div class="mono"><b>AE</b><span>Giza · Egypt</span></div></div>
+        <figcaption><span>Ahmed Elbelkasy</span><span>since 2024 · .NET</span></figcaption>
+      </figure>
+      <div class="about-copy reveal">
+        <p>I'm Ahmed, a full-stack developer working across <b>ASP.NET Core backends and Angular frontends</b>. I've delivered a live learning management system and a location-based real estate API, and I've trained more than <b>700 .NET students</b> at EraaSoft.</p>
+        <p>What I care about is the whole path: understanding the requirement, designing the layers, writing the code, and getting it deployed. I like systems that stay readable when they grow — proper separation between domain, application, infrastructure and presentation, and SQL that does the heavy lifting instead of the app server.</p>
+        <p>I'm currently looking for a backend .NET role in Egypt or remote, where I can build production systems with a team that reviews code seriously.</p>
+        <div class="pillars">
+          <div class="pillar"><small>01</small><b>Design</b><span>Model the data and the API contract before the first line of code.</span></div>
+          <div class="pillar"><small>02</small><b>Build</b><span>Layered ASP.NET Core code with tests, validation and real error handling.</span></div>
+          <div class="pillar"><small>03</small><b>Ship</b><span>Deploy it, watch it, and keep it fast with caching and rate limiting.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head reveal">
+      <span class="label">[02] Services</span>
+      <h2>What I <span class="dot">do</span></h2>
+      <p>Backend work from the database schema up to the endpoint the frontend calls.</p>
+    </div>
+    <div class="services reveal">
+      <div class="svc">
+        <span class="num">.01.</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg>
+        <h3>REST API development</h3>
+        <p>ASP.NET Core Web APIs with versioned routes, DTOs, validation and Swagger docs.</p>
+      </div>
+      <div class="svc">
+        <span class="num">.02.</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><path d="M6 6.5h.01M9 6.5h.01"/></svg>
+        <h3>Web applications</h3>
+        <p>Full-stack ASP.NET Core MVC apps with server-rendered pages and admin dashboards.</p>
+      </div>
+      <div class="svc">
+        <span class="num">.03.</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+        <h3>Database &amp; data access</h3>
+        <p>SQL Server schemas, EF Core migrations, and spatial queries for location search.</p>
+      </div>
+      <div class="svc">
+        <span class="num">.04.</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+        <h3>Authentication &amp; security</h3>
+        <p>JWT, external providers and SMS OTP, with rate limiting and input validation.</p>
+      </div>
+      <div class="svc">
+        <span class="num">.05.</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6M15 3v6"/><path d="M6 9h12v3a6 6 0 0 1-12 0V9z"/><path d="M12 18v3"/></svg>
+        <h3>Integrations &amp; real-time</h3>
+        <p>Payments, email, SMS, Zoom SDK and SignalR notifications wired into the app.</p>
+      </div>
+      <div class="svc">
+        <span class="num">.06.</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.5"/></svg>
+        <h3>Mentoring &amp; code review</h3>
+        <p>Teaching .NET and reviewing code: 700+ students trained at EraaSoft since 2025.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head reveal">
+      <span class="label">[03] Experience</span>
+      <h2>My <span class="dot">experience</span></h2>
+      <p>Teaching .NET, building with it, and shipping what I build.</p>
+    </div>
+    <div class="jobs reveal">
+      <article class="job">
+        <div class="when"><span>01/2025 – Present</span><em>Current role</em><span>Cairo, Egypt</span></div>
+        <div>
+          <h3>DotNet Mentor</h3>
+          <p class="org">EraaSoft · Education &amp; Training</p>
+          <ul>
+            <li>Trained and mentored 700+ students in .NET, covering ASP.NET Core, C# and SOLID principles.</li>
+            <li>Review and grade student tasks and projects, with written feedback on code quality and best practices.</li>
+            <li>Explain architecture and debugging decisions in a way students can apply to their own code, not just copy.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when"><span>08/2024 – 01/2025</span><span>Cairo, Egypt</span></div>
+        <div>
+          <h3>.NET Backend Development Diploma</h3>
+          <p class="org">EraaSoft · Training</p>
+          <ul>
+            <li>Completed the diploma covering ASP.NET Core, MVC and Web APIs in a team-based Agile environment.</li>
+            <li>Built full-stack applications with Entity Framework, SQL Server, and integrations including Stripe, SignalR, localization and email sending.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when"><span>2018 – 2022</span><span>6th of October, Egypt</span></div>
+        <div>
+          <h3>B.Sc. Computer Science</h3>
+          <p class="org">Culture and Science City · Grade: Very Good</p>
+          <ul>
+            <li>Computer science fundamentals: data structures, algorithms, databases and software engineering.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head reveal">
+      <span class="label">[04] Selected projects</span>
+      <h2>What I've <span class="dot">shipped</span></h2>
+      <p>Two production systems: one live LMS and one API built for real estate search.</p>
+    </div>
+
+    <div class="cases">
+      <article class="case flip reveal">
+        <div class="stage">
+          <pre class="code"><span class="c">// Bietak · polygon area search</span>
+<span class="k">var</span> area = geometryFactory
+    .CreatePolygon(ring);
+
+<span class="k">var</span> listings = <span class="k">await</span> _db.Properties
+    .Where(p =&gt; p.Location
+        .Intersects(area))
+    .OrderBy(p =&gt; p.Location
+        .Distance(center))
+    .Take(<span class="t">20</span>)
+    .ToListAsync();</pre>
+        </div>
+        <div class="case-body">
+          <div class="badges"><span class="badge acc">API</span><span class="badge">04/2026 – Present</span></div>
+          <h3>Bietak — Real Estate &amp; Student Housing API</h3>
+          <p class="sub">A REST API for a real estate and student housing platform, built and deployed with ASP.NET Core, Entity Framework Core and SQL Server.</p>
+          <ul class="feats">
+            <li>Location-based and polygon search with NetTopologySuite and SQL Server spatial types.</li>
+            <li>JWT and external-provider authentication, with SMS OTP for secure login.</li>
+            <li>Response caching and rate limiting to keep the API fast and protected.</li>
+            <li>Image validation pipeline before uploads are accepted.</li>
+          </ul>
+          <div class="stack"><span>ASP.NET Core</span><span>C#</span><span>EF Core</span><span>SQL Server</span><span>NetTopologySuite</span><span>JWT</span></div>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="stage">
+          <pre class="code"><span class="c">// ElClass · real-time course updates</span>
+<span class="k">public class</span> <span class="t">NotificationHub</span> : Hub
+{
+    <span class="k">public</span> Task JoinCourse(<span class="k">int</span> courseId)
+        =&gt; Groups.AddToGroupAsync(
+            Context.ConnectionId,
+            $<span class="t">"course:{courseId}"</span>);
+
+    <span class="k">public</span> Task Progress(<span class="k">int</span> id, <span class="k">string</span> msg)
+        =&gt; Clients.Group($<span class="t">"course:{id}"</span>)
+                  .SendAsync(<span class="t">"progress"</span>, msg);
+}</pre>
+        </div>
+        <div class="case-body">
+          <div class="badges"><span class="badge acc">Live</span><span class="badge">01/2026 – 04/2026</span></div>
+          <h3>ElClass — Learning Management System</h3>
+          <p class="sub">A production LMS built with ASP.NET Core MVC, Entity Framework Core and SQL Server for courses, instructors, students and learning content.</p>
+          <ul class="feats">
+            <li>Admin dashboard covering instructor workflows, student progress and the course lifecycle.</li>
+            <li>Real-time notifications and in-platform chat between tutors and learners.</li>
+            <li>Zoom SDK virtual classrooms with a lecture scheduling system.</li>
+            <li>Arabic and English localization with location-based dynamic content.</li>
+          </ul>
+          <div class="stack"><span>ASP.NET Core MVC</span><span>EF Core</span><span>SQL Server</span><span>SignalR</span><span>Zoom SDK</span><span>Localization</span></div>
+          <a class="link-u visit" href="https://el-class.com" target="_blank" rel="noopener">el-class.com ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal">
+      <span class="label">[05] Skills</span>
+      <h2>My <span class="dot">skills</span></h2>
+      <p>The tools I use to take a backend feature from schema to deployed endpoint.</p>
+    </div>
+    <div class="skills reveal">
+      <div class="skill">
+        <div class="skill-head"><h3>Backend</h3><span>07</span></div>
+        <ul class="chips"><li>ASP.NET Core</li><li>ASP.NET Core MVC</li><li>Web API</li><li>Entity Framework Core</li><li>LINQ</li><li>SignalR</li><li>MediatR</li></ul>
+      </div>
+      <div class="skill">
+        <div class="skill-head"><h3>Architecture</h3><span>05</span></div>
+        <ul class="chips"><li>Clean Architecture</li><li>CQRS</li><li>SOLID</li><li>Repository Pattern</li><li>Design Patterns</li></ul>
+      </div>
+      <div class="skill">
+        <div class="skill-head"><h3>Database</h3><span>02</span></div>
+        <ul class="chips"><li>SQL Server</li><li>Spatial queries</li></ul>
+      </div>
+      <div class="skill">
+        <div class="skill-head"><h3>Authentication</h3><span>03</span></div>
+        <ul class="chips"><li>JWT</li><li>External providers</li><li>SMS OTP</li></ul>
+      </div>
+      <div class="skill">
+        <div class="skill-head"><h3>Frontend</h3><span>01</span></div>
+        <ul class="chips"><li>Angular</li></ul>
+      </div>
+      <div class="skill">
+        <div class="skill-head"><h3>Tools</h3><span>06</span></div>
+        <ul class="chips"><li>Git</li><li>Visual Studio</li><li>VS Code</li><li>Swagger</li><li>Postman</li><li>Scalar</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact reveal">
+      <span class="label">[06] Contact</span>
+      <h2>Have a backend<br>to <span class="dot">build?</span></h2>
+      <p>Tell me what you're building. I'll reply with how I'd approach it, and what it would take.</p>
+      <div class="mailbox">
+        <span class="mail" id="mail">AhmedElbelkasy25@gmail.com</span>
+        <button class="copy-btn" id="copy" type="button">Copy email</button>
+      </div>
+      <div class="socials">
+        <a href="mailto:AhmedElbelkasy25@gmail.com">↗ Email me</a>
+        <a href="https://www.linkedin.com/in/ahmedelbelkasy25" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/AhmedElbelkasy25" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="AhmedElbelkasyCV.pdf" target="_blank" rel="noopener">Download CV ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="big" aria-hidden="true">AHMED ELBELKASY</div>
+  <div class="foot">
+    <span>© 2026 Ahmed Elbelkasy</span>
+    <span>Giza, Egypt · <a href="mailto:AhmedElbelkasy25@gmail.com">AhmedElbelkasy25@gmail.com</a></span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Email copied</div>
+
+<script>
+(function(){
+  var d=document; d.documentElement.classList.add('js');
+  // reveal on scroll
+  var els=[].slice.call(d.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{rootMargin:'0px 0px -10% 0px',threshold:.05});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  // cursor glow
+  var fx=d.getElementById('cfx');
+  if(fx && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var raf=null,x=0,y=0;
+    addEventListener('pointermove',function(e){ x=e.clientX; y=e.clientY; fx.classList.add('on');
+      if(!raf) raf=requestAnimationFrame(function(){ fx.style.setProperty('--x',x+'px'); fx.style.setProperty('--y',y+'px'); raf=null; });
+    },{passive:true});
+  }
+
+  // copy email
+  var btn=d.getElementById('copy'), toast=d.getElementById('toast'), mail=d.getElementById('mail');
+  if(btn){
+    btn.addEventListener('click',function(){
+      var text=mail.textContent.trim();
+      var done=function(){ toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); },1600); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,done); }
+      else { var t=d.createElement('textarea'); t.value=text; d.body.appendChild(t); t.select(); try{d.execCommand('copy');}catch(e){} d.body.removeChild(t); done(); }
+    });
+  }
+})();
+</script>
+</body>
 </html>
