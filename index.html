@@ -81,6 +81,7 @@ img{max-width:100%;display:block}
 .hero .terminal pre{margin:0;padding:20px;font:400 13px/1.9 var(--f-mono);color:var(--muted);overflow-x:auto}
 .hero .terminal pre b{color:var(--fg);font-weight:400}
 .hero .terminal pre .p{color:var(--acc)}
+.hero .terminal pre .lbl{display:inline-block;color:var(--acc);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
 .hero .terminal pre .k{color:#ffb39f}
 .facts{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;border-top:1px solid var(--line)}
 .facts div{flex:1 1 120px;padding:16px 0;border-right:1px solid var(--line)}
@@ -289,19 +290,19 @@ footer{padding:48px 0 28px;overflow:hidden}
 
       <div class="terminal" aria-hidden="true">
         <div class="bar"><i></i><i></i><i></i><span>ahmed@elbelkasy:~</span></div>
-        <pre><span class="p">$</span> whoami
+        <pre><span class="lbl">Who I am</span>
 <b>ahmed_elbelkasy</b>
 
-<span class="p">$</span> cat stack.txt
+<span class="lbl">Stack</span>
 C# · ASP.NET Core · Web API
 Entity Framework Core · SQL Server
 <span class="k">Clean Architecture</span> · CQRS · SOLID
 
-<span class="p">$</span> cat shipped.txt
+<span class="lbl">My work</span>
 bietak        <span class="k">real-estate API</span>
 el-class.com  <span class="k">LMS, live</span>
 
-<span class="p">$</span> status
+<span class="lbl">Status</span>
 <b>open to work · giza, eg</b>
 <span class="p">▌</span></pre>
       </div>
